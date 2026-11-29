@@ -38,6 +38,36 @@ This repository contains instructions, workflows, templates, and helper scripts.
 
 ---
 
+## 🎬 Complete AI Agent Skill
+
+This repo includes a complete, production-ready skill at:
+
+    .claude/skills/ai-documentary-studio/
+
+It is a 12-file pipeline any AI coding agent (Claude Code, Codex, 
+Antigravity, opencode) can follow end-to-end:
+
+  SKILL.md              — master entry point
+  00-interview.md       — 25 questions across 5 rounds
+  01-planning.md        — 8-section production plan
+  02-research.md        — A/B/C/D source rating
+  03-fact-check.md      — 6 verdicts, claim ledger
+  04-script.md          — long-form + short-form
+  05-shot-list.md       — continuity anchors, per-shot prompts
+  06-visuals.md         — 5-rule continuity protocol
+  07-voiceover.md       — TTS rules, -16 LUFS spec
+  08-assembly.md        — timeline.json + ffmpeg render
+  09-qa.md              — 35-check blocking gate
+  10-delivery.md        — final render + metadata
+
+**How to use:** Open this repo in any AI coding agent and say 
+"make me a documentary about <topic>". The agent reads SKILL.md 
+and drives the entire pipeline.
+
+All projects are saved under `documentary-projects/<slug>/`.
+
+---
+
 ## Project Statistics
 
 <div align="center">
