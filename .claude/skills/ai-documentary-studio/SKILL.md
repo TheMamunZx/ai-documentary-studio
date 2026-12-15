@@ -52,7 +52,7 @@ Ask at most one concise clarification when a missing fact materially blocks work
 ## Stage 0 — Inspect and bootstrap
 
 1. Read repository `AGENTS.md`, README and existing project instructions if present. Follow the most specific instructions.
-2. Inspect installed tools and capabilities: available web/search, image/video generation, TTS/STT, file editing, shell, `ffmpeg`, and `ffprobe`. Also inspect the user's configured provider/router documentation where available. Do not expose secrets.
+2. Inspect installed tools and capabilities: available web/search, image/video generation, TTS/STT, file editing, shell, `ffmpeg`, and `ffprobe`. Run `scripts/check_env.py` for a non-destructive preflight of Python, `ffmpeg`/`ffprobe`, and provider environment variable availability (status only, never values). Also inspect the user's configured provider/router documentation where available. Do not expose secrets.
 3. Read `references/00-production-control.md` and `references/16-provider-routing.md`.
 4. Create a safe slug and initialize the production folder. Use `scripts/new_project.py` if practical; otherwise create the documented folder tree manually.
 5. Fill `00_brief/project_brief.yaml`, `09_reports/production_status.md`, and a task/checkpoint list. Record assumptions, tool availability, cost constraints, and blockers.
