@@ -8,6 +8,8 @@
 [![Internal Modules](https://img.shields.io/badge/Internal_Modules-18-C5D0DC?style=for-the-badge&labelColor=0D1117)](#specialist-modules)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-C5D0DC?style=for-the-badge&labelColor=0D1117)](#claude-code-setup)
 [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-C5D0DC?style=for-the-badge&labelColor=0D1117)](#opencode-setup)
+[![CI](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
@@ -16,6 +18,8 @@
 </p>
 
 [About](#about) • [Capabilities](#what-this-studio-can-do) • [Modules](#specialist-modules) • [Workflow](#production-workflow) • [Installation](#installation) • [Configuration](#configuration) • [Documentation](#documentation)
+
+📁 [Sample 30-second documentary project](examples/sample-30s-documentary/)
 
 </div>
 

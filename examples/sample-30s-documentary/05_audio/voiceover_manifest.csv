@@ -1,0 +1,2 @@
+﻿voice_id,scene_id,file_path,language,provider,model_or_voice_id,job_id,duration_seconds,sample_rate_hz,usage_terms_url,consent_status,qa_status,generation_status,notes
+V001,SC001,05_audio/voiceover/placeholder.wav,Hindi,not-configured,not-configured,,30,48000,None,cleared,not-created,not-created,Sample placeholder

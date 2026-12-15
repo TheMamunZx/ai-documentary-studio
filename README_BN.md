@@ -1,5 +1,8 @@
 # AI Documentary Studio — বাংলা নির্দেশিকা
 
+[![CI](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **একটি Skill নির্বাচন, একটি Prompt, সম্পূর্ণ Documentary Workflow।**
 
 এই Repository-তে আলাদা আলাদা ১৮টি Skill নির্বাচন করতে হবে না। Claude Code বা OpenCode-এ শুধু `ai-documentary-studio` চালু করলে Master Skill কাজের প্রয়োজন অনুযায়ী নিজের `references/` ফোল্ডারের বিশেষজ্ঞ নির্দেশনা পড়বে। এগুলো আলাদা discoverable Skills নয়; একটি Skill-এর অভ্যন্তরীণ playbook।

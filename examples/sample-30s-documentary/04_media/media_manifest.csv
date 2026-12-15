@@ -1,0 +1,4 @@
+﻿asset_id,shot_id,asset_type,file_path,prompt_id,provider,model_id,job_id,created_at,duration_seconds,width,height,license_or_terms_url,rights_status,generation_status,cost_note,notes
+A001,S001,image,04_videos/placeholder.mp4,P001,not-configured,not-configured,,,8,1920,1080,None,cleared,not-created,0,Sample placeholder
+A002,S002,image,04_videos/placeholder.mp4,P002,not-configured,not-configured,,,7,1920,1080,None,cleared,not-created,0,Sample placeholder
+A003,S003,image,04_videos/placeholder.mp4,P003,not-configured,not-configured,,,15,1920,1080,None,cleared,not-created,0,Sample placeholder

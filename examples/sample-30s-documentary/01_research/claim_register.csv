@@ -1,0 +1,2 @@
+﻿claim_id,claim_text,status,source_ids,counter_evidence,confidence_note,script_locations,on_screen_caveat,reviewer
+C1,चाँद पर कोई वायुमंडल नहीं है,verified,S001,None,NASA primary source,Scene 1,None,Agent
