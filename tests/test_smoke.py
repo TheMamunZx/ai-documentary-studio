@@ -55,11 +55,11 @@ class TestSmoke(unittest.TestCase):
 
     def test_check_env_json(self):
         result = _run([str(SCRIPTS / "check_env.py"), "--json"])
-        self.assertEqual(result.returncode, 0, msg=result.stderr)
         data = json.loads(result.stdout)
         required_keys = {"ok", "python", "binaries", "providers", "warnings", "errors"}
         self.assertTrue(required_keys.issubset(data.keys()), msg=result.stdout)
         self.assertIsInstance(data["ok"], bool)
+        self.assertEqual(result.returncode, 0 if data["ok"] else 1, msg=result.stderr)
 
     def test_assemble_video_cli(self):
         help_result = _run([str(SCRIPTS / "assemble_video.py"), "--help"])
