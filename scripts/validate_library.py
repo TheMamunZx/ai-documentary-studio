@@ -22,6 +22,19 @@ if len(ref_files) != 19: errors.append(f'Expected 19 reference markdown files in
 # Ensure exactly one discoverable skill directory
 skill_files=list((ROOT/'.claude'/'skills').rglob('SKILL.md'))
 if len(skill_files)!=1: errors.append(f'Expected exactly one discoverable SKILL.md, found {len(skill_files)}')
+# Ensure .claude canonical skill and .agents copy stay identical (ignoring bytecode caches)
+AGENTS = ROOT / '.agents' / 'skills' / 'ai-documentary-studio'
+def _tree(base):
+    if not base.is_dir(): return None
+    return {p.relative_to(base).as_posix(): p.read_bytes() for p in base.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
+claude_tree, agents_tree = _tree(BASE), _tree(AGENTS)
+if agents_tree is None:
+    errors.append(f'Missing required parity directory: {AGENTS.relative_to(ROOT)}')
+elif claude_tree != agents_tree:
+    only_claude = sorted(set(claude_tree) - set(agents_tree))
+    only_agents = sorted(set(agents_tree) - set(claude_tree))
+    differing = sorted(k for k in set(claude_tree) & set(agents_tree) if claude_tree[k] != agents_tree[k])
+    errors.append(f'.agents skill out of sync with .claude skill: only in .claude={only_claude}, only in .agents={only_agents}, differing={differing}')
 # Readme local relative links
 readme=(ROOT/'README.md').read_text(encoding='utf-8')
 for link in re.findall(r'\]\(([^)]+)\)', readme):

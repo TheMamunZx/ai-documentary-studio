@@ -20,6 +20,16 @@ You are the single production orchestrator for a complete documentary pipeline. 
 9. **Protect the workspace:** Inspect repository instructions before writing. Create files in the designated production project directory. Do not overwrite or delete unrelated files. Keep generated artifacts separate from source code and existing user assets.
 10. **Report truthfully:** At the end, distinguish `completed`, `blocked`, `needs approval`, and `not available`. Say “rendered” only when an output video file exists and has been probed/checked.
 
+## Checkpoint contract
+
+Stop and wait for explicit user approval ONLY at these three checkpoints:
+
+1. **Brief/Plan confirmation:** After `00_brief/project_brief.yaml` is filled and the structure, duration, language, and style are proposed, present them and wait for approval before production begins.
+2. **Paid API / cost-incurring media generation gate:** Before any paid request or chargeable batch, show provider, model, number of outputs, expected cost/uncertainty, and wait for approval.
+3. **Final export/upload:** Before the final export to `08_exports/final.mp4` or any public upload/publishing, present the QA/delivery package and wait for approval.
+
+Auto-proceed across all other stages (research, script, storyboard, local/free media preparation, voiceover, subtitles, assembly, editing, QA, packaging) without asking the user what to do next. Only stop outside these checkpoints for a genuine blocking capability/environment failure, missing required input, or if the user says "stop" or "redo".
+
 ## Invocation and defaults
 
 The user can invoke this skill directly as `/ai-documentary-studio` in Codex or `@ai-documentary-studio` in OpenCode. If invoked implicitly, confirm the request is genuinely about documentary/video production before running.
@@ -41,18 +51,18 @@ Ask at most one concise clarification when a missing fact materially blocks work
 
 ## Stage 0 — Inspect and bootstrap
 
-1. Read repository `AGENTS.md`, `AGENTS.md`, README and existing project instructions if present. Follow the most specific instructions.
+1. Read repository `AGENTS.md`, README and existing project instructions if present. Follow the most specific instructions.
 2. Inspect installed tools and capabilities: available web/search, image/video generation, TTS/STT, file editing, shell, `ffmpeg`, and `ffprobe`. Also inspect the user's configured provider/router documentation where available. Do not expose secrets.
 3. Read `references/00-production-control.md` and `references/16-provider-routing.md`.
 4. Create a safe slug and initialize the production folder. Use `scripts/new_project.py` if practical; otherwise create the documented folder tree manually.
-5. Fill `00_brief/project_brief.yaml`, `production_status.md`, and a task/checkpoint list. Record assumptions, tool availability, cost constraints, and blockers.
-6. Provide a short one-line status update, then begin the first executable stage. Do not make the user approve every free, reversible writing step.
+5. Fill `00_brief/project_brief.yaml`, `09_reports/production_status.md`, and a task/checkpoint list. Record assumptions, tool availability, cost constraints, and blockers.
+6. Provide a short one-line status update, then stop at the Brief/Plan confirmation checkpoint. After approval, begin the first executable stage and auto-proceed through all other non-checkpoint stages.
 
 ## Stage 1 — Research and evidence
 
 1. Load `references/01-research.md` and `references/02-fact-checking.md`.
 2. Research with the tools actually available. Prefer primary/official sources and original research; use reputable secondary sources for context. Capture URL, author/institution, date, access date, page/section, source type, claim supported, and limitations.
-3. Create `01_research/sources.csv`, `claim_register.csv`, `research_notes.md`, `timeline.md`, and `open_questions.md`.
+3. Create `01_research/sources.csv`, `01_research/claim_register.csv`, `01_research/research_notes.md`, `01_research/timeline.md`, and `01_research/open_questions.md`.
 4. Assign each material claim one status: `verified`, `supported-debated`, `hypothesis`, `unknown`, or `false-misleading`. A debated claim must retain competing interpretations.
 5. Do not pass unsupported high-impact claims to the script. If sources are weak or conflicting, say so and either remove the claim or frame the uncertainty.
 6. Use current sources for contemporary or time-sensitive claims. Preserve citations and source notes for later narration and description.
@@ -64,14 +74,14 @@ Ask at most one concise clarification when a missing fact materially blocks work
 3. Follow a clear story arc: hook → context → evidence → explanation → complication/uncertainty → implications → conclusion. Avoid fake suspense, unsupported certainty, repetitive rhetorical questions, and sensational claims.
 4. Every factual paragraph must be traceable to claim IDs. Add chapter headings, scene IDs, narration blocks, pause/emphasis cues, and pronunciation notes outside spoken narration.
 5. Estimate duration transparently. Use actual voiceover duration later to retime the edit; word-count estimates are not exact runtime guarantees.
-6. Save `02_script/master_script.md`, `pronunciation_guide.md`, `chapter_outline.md`, and `script_fact_map.csv`.
-7. If the user has requested fully autonomous production and no approval gate is required, continue. If a major editorial interpretation is controversial or meaningfully changes the thesis, pause for review.
+6. Save `02_script/master_script.md`, `02_script/pronunciation_guide.md`, `02_script/chapter_outline.md`, and `02_script/script_fact_map.csv`.
+7. If a major editorial interpretation is controversial or meaningfully changes the thesis, record the concern and chosen framing in `09_reports/qc_report.md` and continue; surface it at the next applicable checkpoint.
 
 ## Stage 3 — Storyboard, visual design, and continuity
 
 1. Load `references/04-storyboard.md`, `references/05-visual-prompting.md`, and `references/06-continuity.md`.
 2. Break narration into visual beats. Each shot must serve a specific narration span; never fill time with random generic footage.
-3. Generate `03_storyboard/storyboard.csv`, `shot_list.md`, `visual_coverage_report.md`, and `continuity_bible.md`.
+3. Generate `03_storyboard/storyboard.csv`, `03_storyboard/shot_list.md`, `03_storyboard/visual_coverage_report.md`, and `03_storyboard/continuity_bible.md`.
 4. Label each planned visual: `archival`, `licensed-stock`, `original-AI`, `diagram`, `map`, `screen-capture`, or `text/graphic`.
 5. Include shot ID, duration, narration ID, purpose, subject/action, setting/period, framing, camera movement, lens feel, lighting, palette, text overlay, negative constraints, asset type, continuity reference, and generation status.
 6. Mark reconstructed or speculative scenes clearly in internal manifests and use suitable on-screen disclosure when necessary. Do not invent a real person's likeness or assert an unverified historical appearance.
@@ -90,7 +100,7 @@ Ask at most one concise clarification when a missing fact materially blocks work
 1. Load `references/08-voiceover.md`, `references/09-audio-design.md`, and `references/17-voice-generation.md`.
 2. Segment script by scene or chapter. Create the pronunciation guide first. Generate/record narration only with an approved service/voice and valid usage rights.
 3. Inspect actual audio for language accuracy, pronunciation, pacing, clipped words, silence, noise, consistency, and duration. Update the edit timing using actual audio, not assumed script timing.
-4. Create `05_audio/voiceover_manifest.csv`, `audio_cue_sheet.csv`, `audio_asset_licenses.csv`, and review notes.
+4. Create `05_audio/voiceover_manifest.csv`, `05_audio/audio_cue_sheet.csv`, `05_audio/audio_asset_licenses.csv`, and review notes.
 5. Keep narration intelligible and dominant. Select music/SFX to support meaning, not manipulate factual interpretation. Record creator, URL, license, attribution, terms, and access/download date.
 
 ## Stage 6 — Subtitles
@@ -98,23 +108,23 @@ Ask at most one concise clarification when a missing fact materially blocks work
 1. Load `references/10-subtitles.md`.
 2. Produce subtitles from final approved narration/audio (STT may draft; human/agent review must correct it). Do not merely assume the original script matches the recording.
 3. Preserve Devanagari spelling, punctuation, names, numerals policy, and technical terms. Break lines at natural phrase boundaries; keep reading speed and display time comfortable.
-4. Create `06_subtitles/hindi_subtitles.srt` (or requested language), `subtitle_qc.md`, and `subtitle_corrections.csv`. Validate timestamps and sequence.
+4. Create `06_subtitles/hindi_subtitles.srt` (or requested language), `06_subtitles/subtitle_qc.md`, and `06_subtitles/subtitle_corrections.csv`. Validate timestamps and sequence.
 
 ## Stage 7 — Edit and render
 
 1. Load `references/11-editing.md` and `references/12-rendering.md`.
 2. Treat the approved storyboard and actual voiceover timing as the edit source of truth. Assemble scenes, narration, music, SFX, graphics, maps, captions, and subtitles. Keep project files and asset paths portable.
 3. Prefer the user's existing editor/project format. Use FFmpeg only if installed and suitable. Do not assume a local editing application or codec is available.
-4. Keep a non-destructive edit decision list and render settings. Export to `08_exports/final.mp4` only after input assets exist and the render command succeeds.
+4. Keep a non-destructive edit decision list and render settings. Internal draft renders may go in `07_edit/project_files/`; export to `08_exports/final.mp4` only after input assets exist, the render succeeds, and the Final export/upload checkpoint is approved.
 5. If only a draft timeline or project file can be created, report that accurately; do not label it the final video.
 
 ## Stage 8 — Quality, rights, and final package
 
 1. Load `references/13-quality-control.md` and `references/14-rights-audit.md`.
 2. Validate technical metadata with `ffprobe` when available; inspect the actual render for black gaps, missing footage, audio discontinuities, incorrect subtitles, false labels, and mismatched runtime.
-3. Run the project validator script. Produce `09_reports/qc_report.md`, `asset_rights_register.csv`, `blocking_issues.md`, and `delivery_manifest.md`.
-4. Resolve blocking issues. Mark any remaining issues clearly. A technical pass does not guarantee editorial truth or legal clearance; require human review for uncertain rights, sensitive claims, and final editorial sign-off.
-5. Load `references/15-youtube-package.md` and create title options, accurate description, chapters, source list, thumbnail brief, tags/hashtags if useful, synthetic/altered-content disclosure notes when applicable, and upload checklist. Never promise virality or publish automatically.
+3. Run the project validator script. Produce `09_reports/qc_report.md`, `09_reports/asset_rights_register.csv`, `09_reports/blocking_issues.md`, and `09_reports/delivery_manifest.md`.
+4. Resolve blocking issues. Mark any remaining issues clearly. A technical pass does not guarantee editorial truth or legal clearance; flag uncertain rights or sensitive claims for human review at the Final export/upload checkpoint without pausing earlier stages.
+5. Load `references/15-youtube-package.md` and create `10_youtube/title_options.md`, `10_youtube/description.md`, `10_youtube/chapters.txt`, `10_youtube/thumbnail_brief.md`, `10_youtube/upload_checklist.md`, plus source list, tags/hashtags if useful, and synthetic/altered-content disclosure notes when applicable. Never promise virality or publish automatically.
 6. Final response must list actual deliverables with paths, what was tested, what remains blocked, provider usage/cost if any, and whether a real MP4 was produced and verified.
 
 ## Production folder contract
@@ -162,4 +172,4 @@ Read only the modules needed for the next stage; for an end-to-end production, r
 
 ## Interaction pattern
 
-When the user gives a complete brief, do not respond with another questionnaire. State assumptions and immediately start Stage 0, then proceed through all free/reversible stages. Stop only at a genuine blocker, a material ambiguity, a paid-generation approval gate, a rights/consent issue, or a public-publishing gate. The goal is one skill invocation and one production request—not a menu of specialist skills.
+When the user gives a complete brief, do not respond with another questionnaire. State assumptions, fill `00_brief/project_brief.yaml`, and stop only at the three Checkpoint contract gates; auto-proceed through all other stages without asking. The goal is one skill invocation and one production request—not a menu of specialist skills.
