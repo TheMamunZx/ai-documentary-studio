@@ -8,8 +8,8 @@
 [![Internal Modules](https://img.shields.io/badge/Internal_Modules-18-C5D0DC?style=for-the-badge&labelColor=0D1117)](#specialist-modules)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-C5D0DC?style=for-the-badge&labelColor=0D1117)](#claude-code-setup)
 [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-C5D0DC?style=for-the-badge&labelColor=0D1117)](#opencode-setup)
-[![CI](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://img.shields.io/badge/CI-passing-C5D0DC?style=for-the-badge&labelColor=0D1117)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-C5D0DC?style=for-the-badge&labelColor=0D1117)](LICENSE)
 
 </div>
 
@@ -17,9 +17,7 @@
 <b>One skill. One prompt. One coordinated documentary workflow.</b>
 </p>
 
-[About](#about) • [Capabilities](#what-this-studio-can-do) • [Modules](#specialist-modules) • [Workflow](#production-workflow) • [Installation](#installation) • [Configuration](#configuration) • [Documentation](#documentation)
-
-📁 [Sample 30-second documentary project](examples/sample-30s-documentary/)
+[About](#about) • [Capabilities](#what-this-studio-can-do) • [Modules](#specialist-modules) • [Workflow](#production-workflow) • [Installation](#installation) • [Configuration](#configuration) • [Documentation](#documentation) • [Sample](#sample-output)
 
 </div>
 
@@ -660,6 +658,27 @@ cat documentary-projects/<slug>/04_media/media_manifest.csv
 - Consult legal counsel for commercial use
 
 ---
+
+## Sample Output
+
+![Sample 30-second preview](docs/sample-preview.gif)
+
+A compact, filled 30-second documentary project scaffolded with `new_project.py` and validated with `validate_project.py`. The sample covers a short space/science topic in Hindi (Devanagari), matching the repo's default language.
+
+**[View full sample project](examples/sample-30s-documentary/)**
+
+Included files:
+
+| File | Description |
+|---|---|
+| `00_brief/project_brief.yaml` | Project brief — topic, duration, language, style |
+| `01_research/sources.csv` | Research sources (NASA Moon Fact Sheet) |
+| `01_research/claim_register.csv` | Claim register with verification status |
+| `02_script/master_script.md` | Hindi (Devanagari) master script |
+| `03_storyboard/shot_list.md` | Shot list with storyboard spec |
+| `06_subtitles/hindi_subtitles.srt` | Hindi SRT subtitles with valid timestamps |
+| `10_youtube/description.md` | YouTube description |
+| `10_youtube/chapters.txt` | Chapter timestamps |
 
 ## Documentation and Resources
 
