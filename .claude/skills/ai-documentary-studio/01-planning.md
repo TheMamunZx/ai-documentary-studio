@@ -1,7 +1,7 @@
 # 01 — Production Planning
 
-Input: documentary-projects/<slug>/brief.md (from 00-interview.md)
-Output: documentary-projects/<slug>/plan.md (confirmed by user before 
+Input: documentary-projects/<slug>/00_brief/project_brief.yaml (from 00-interview.md)
+Output: documentary-projects/<slug>/00_brief/project_brief.yaml (confirmed at the Brief/Plan checkpoint before 
         any further production)
 
 ## Goal
@@ -70,7 +70,7 @@ Standard QA is in 09-qa.md. Add project-specific checks here:
 
 ## How to write the plan
 
-1. Start from brief.md. Do not invent scope that the user didn't 
+1. Start from 00_brief/project_brief.yaml. Do not invent scope that the user didn't 
    approve.
 2. For each act, write the beat outline in 1–2 sentences per beat. 
    No dialogue, no script — this is a plan, not a script.
@@ -81,7 +81,7 @@ Standard QA is in 09-qa.md. Add project-specific checks here:
 
 ## Confirmation loop
 
-After writing plan.md:
+After writing 00_brief/project_brief.yaml:
 
 1. Present a 10-line summary to the user:
    - Title
@@ -92,14 +92,14 @@ After writing plan.md:
    - Estimated budget
 2. Ask: "Approve this plan? If not, tell me what to change — 
    scope, length, style, or budget."
-3. If user says OK → proceed to 02-research.md
-4. If user changes → update plan.md and re-confirm
+3. If user says OK (Brief/Plan checkpoint) → proceed to 02-research.md
+4. If user changes → update 00_brief/project_brief.yaml and re-confirm
 5. Max 3 rounds of confirmation. After 3, if still not approved, 
    ask: "What's the one thing blocking approval?"
 
 ## Anti-patterns
 
-- Do NOT write a script here. plan.md is a plan, not a script.
+- Do NOT write a script here. 00_brief/project_brief.yaml is the plan, not a script.
 - Do NOT generate any assets here.
 - Do NOT proceed to research without explicit user "OK".
 - Do NOT change the target length without the user's OK.

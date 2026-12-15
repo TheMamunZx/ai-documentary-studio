@@ -1,30 +1,29 @@
 # 10 — Delivery
 
 Inputs:
-  - documentary-projects/<slug>/assets/assembly/draft.mp4 (QA-passed)
-  - documentary-projects/<slug>/qa-report.md (VERDICT: PASS)
-  - documentary-projects/<slug>/plan.md (deliverable list)
-  - documentary-projects/<slug>/brief.md (branding, purpose)
-  - documentary-projects/<slug>/script.md (title, description source)
+  - documentary-projects/<slug>/07_edit/project_files/draft.mp4 (QA-passed)
+  - documentary-projects/<slug>/09_reports/qc_report.md (VERDICT: PASS)
+  - documentary-projects/<slug>/00_brief/project_brief.yaml (deliverable list)
+  - documentary-projects/<slug>/00_brief/project_brief.yaml (branding, purpose)
+  - documentary-projects/<slug>/02_script/master_script.md (title, description source)
 Output:
-  - documentary-projects/<slug>/final.mp4
-  - documentary-projects/<slug>/thumbnail.png (or .jpg)
-  - documentary-projects/<slug>/metadata.md
-  - documentary-projects/<slug>/chapters.txt (long-form)
-  - documentary-projects/<slug>/transcript.srt (if requested)
-  - documentary-projects/<slug>/delivery-manifest.md
-Gate: Delivery is the LAST stage. If a problem is found here, 
-      the correct action is to return to the stage that owns the 
-      fix — not to patch the video here.
+  - documentary-projects/<slug>/08_exports/final.mp4
+  - documentary-projects/<slug>/08_exports/thumbnail/thumbnail.jpg (or .png)
+  - documentary-projects/<slug>/10_youtube/description.md
+  - documentary-projects/<slug>/10_youtube/chapters.txt (long-form)
+  - documentary-projects/<slug>/06_subtitles/hindi_subtitles.srt (if requested)
+  - documentary-projects/<slug>/09_reports/delivery_manifest.md
+Gate: Delivery is the LAST stage (Final export/upload checkpoint). If a problem is found here, 
+      the correct action is to return to the stage that owns the fix — not to patch the video here.
 
 ## Before you deliver anything
 
 Verify all of these are true:
 
-1. qa-report.md exists and its VERDICT is PASS with 0 fails in 
+1. 09_reports/qc_report.md exists and its VERDICT is PASS with 0 fails in 
    sections A–F and H.
-2. The user has explicitly signed off on the draft.
-3. The deliverable list in plan.md is complete on disk.
+2. QA technical pass recorded; final user approval at this checkpoint.
+3. The deliverable list in 00_brief/project_brief.yaml is complete on disk.
 4. Every file is named per the project's naming convention.
 
 If any is false, STOP and report which one.
@@ -33,60 +32,60 @@ If any is false, STOP and report which one.
 
 For every project, deliver AT MINIMUM:
 
-- [ ] final.mp4 — the video itself
-- [ ] thumbnail.png or .jpg — 1280×720 (landscape) or 
+- [ ] 08_exports/final.mp4 — the video itself
+- [ ] 08_exports/thumbnail/thumbnail.jpg or .png — 1280×720 (landscape) or 
       1080×1920 (vertical)
-- [ ] metadata.md — title, description, tags, credits
-- [ ] delivery-manifest.md — full list of what's delivered
+- [ ] 10_youtube/description.md — title, description, tags, credits
+- [ ] 09_reports/delivery_manifest.md — full list of what's delivered
 
-OPTIONAL (only if plan.md or brief.md requested them):
+OPTIONAL (only if 00_brief/project_brief.yaml requested them):
 
-- [ ] chapters.txt — for long-form (> 10 min)
-- [ ] transcript.srt — accurate subtitles
+- [ ] 10_youtube/chapters.txt — for long-form (> 10 min)
+- [ ] 06_subtitles/hindi_subtitles.srt — accurate subtitles
 - [ ] transcript.txt — plain-text transcript
-- [ ] additional_aspects/ — 9:16 or 1:1 variant cuts
-- [ ] audio_only.mp3 — for podcast distribution
-- [ ] social_pack/ — 3–5 short clips for social promotion
+- [ ] additional aspect variants in 08_exports/ — 9:16 or 1:1 variant cuts
+- [ ] 08_exports/audio_only.mp3 — for podcast distribution
+- [ ] 08_exports/social_pack/ — 3–5 short clips for social promotion
 
 ## Final render protocol
 
-### Step 1 — Produce final.mp4 from the QA-passed draft
+### Step 1 - Produce 08_exports/final.mp4 from the QA-passed draft
 
 The QA-passed draft IS the video. Do NOT re-edit it. But you may 
 re-encode to a distribution-ready format:
 
 For YouTube long-form:
 
-    ffmpeg -i draft.mp4 \\
+    ffmpeg -i 07_edit/project_files/draft.mp4 \\
            -c:v libx264 -preset slow -crf 17 \\
            -profile:v high -level 4.2 -pix_fmt yuv420p \\
            -c:a aac -b:a 320k -ar 48000 \\
            -movflags +faststart \\
-           final.mp4
+           08_exports/final.mp4
 
 For Shorts / Reels (vertical):
 
-    ffmpeg -i draft.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" \\
+    ffmpeg -i 07_edit/project_files/draft.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" \\
            -c:v libx264 -preset slow -crf 17 \\
            -c:a aac -b:a 320k \\
            -movflags +faststart \\
-           final.mp4
+           08_exports/final.mp4
 
 Rules:
 - CRF 17 for final (not 18 — this is the delivery master)
 - +faststart so the file streams
 - Do NOT add new content here — if it wasn't in the draft, it's 
-  not in final.mp4
-- Verify duration matches draft.mp4 ±0.1s
+  not in 08_exports/final.mp4
+- Verify duration matches 07_edit/project_files/draft.mp4 ±0.1s
 - Verify audio is present and not clipped
 
 ### Step 2 — Build the thumbnail
 
 If the user provided a thumbnail, use it. Otherwise:
 
-Option A — Extract from final.mp4:
+Option A - Extract from 08_exports/final.mp4:
 
-    ffmpeg -ss 00:00:02 -i final.mp4 -frames:v 1 -q:v 2 thumbnail.jpg
+    ffmpeg -ss 00:00:02 -i 08_exports/final.mp4 -frames:v 1 -q:v 2 08_exports/thumbnail/thumbnail.jpg
 
 Pick a frame that:
   - Shows the main subject, not a transition
@@ -132,7 +131,7 @@ Thumbnail rules:
 <one: Education / Documentary / History / Science / etc>
 
 ## Language
-<from brief.md>
+<from 00_brief/project_brief.yaml>
 
 ## Credits
 - Research: <agent + user + sources>
@@ -167,7 +166,7 @@ Rules:
 - First chapter MUST be 0:00
 - Each chapter at least 10 seconds long
 - Chapter titles are scene descriptions, not marketing
-- Match timestamps exactly to final.mp4 — verify with ffprobe
+- Match timestamps exactly to 08_exports/final.mp4 - verify with ffprobe
 
 ### Step 5 — Build SRT transcript (if requested)
 
@@ -183,7 +182,7 @@ A single boat drifts...
 
 Rules:
 - Max 42 characters per line, max 2 lines per caption
-- Sync to voice — use timestamps from voice-manifest.md 
+- Sync to voice — use timestamps from 05_audio/voiceover_manifest.md 
   segments and interpolate within each segment
 - Re-read after generation: no missing words, no off-by-one 
   timestamps
@@ -199,22 +198,22 @@ Rules:
 
 | File | Size | Duration | Notes |
 |------|------|----------|-------|
-| final.mp4 | 245 MB | 8:02 | master |
-| thumbnail.jpg | 320 KB | — | 1280×720 |
-| metadata.md | 4 KB | — | includes AI disclosure |
-| chapters.txt | 1 KB | — | 8 chapters |
-| transcript.srt | 45 KB | — | 187 captions |
+| 08_exports/final.mp4 | 245 MB | 8:02 | master |
+| 08_exports/thumbnail/thumbnail.jpg | 320 KB | — | 1280×720 |
+| 10_youtube/description.md | 4 KB | — | includes AI disclosure |
+| 10_youtube/chapters.txt | 1 KB | — | 8 chapters |
+| 06_subtitles/hindi_subtitles.srt | 45 KB | — | 187 captions |
 
 ## QA sign-off
 
-- qa-report.md VERDICT: PASS
+- 09_reports/qc_report.md VERDICT: PASS
 - User approval: YES (at <timestamp>)
 
 ## What this video is
 
 - Length: 8:02
 - Format: 16:9 long-form
-- Language: <from brief.md>
+- Language: <from 00_brief/project_brief.yaml>
 - Topic: <one line>
 
 ## Known limitations
@@ -236,12 +235,12 @@ If the video needs changes:
 ## Anti-patterns
 
 - Do NOT re-encode the draft "to make it better" — the QA was on 
-  the draft. If final.mp4 differs, QA must be re-run.
+  the draft. If 08_exports/final.mp4 differs, QA must be re-run.
 - Do NOT add music, effects, or text that weren't in the draft.
 - Do NOT publish the video yourself. Delivery means producing the 
   files; the user decides where and when to publish.
-- Do NOT delete intermediate files (assets/, timeline.json, 
-  qa-report.md) — keep them for revisions.
+- Do NOT delete intermediate files (04_media/, 05_audio/, 07_edit/, 08_exports/, 09_reports/, 
+  07_edit/project_files/timeline.json, 09_reports/qc_report.md) — keep them for revisions.
 - Do NOT skip the delivery-manifest.md — it's the audit trail.
 - Do NOT write misleading titles or thumbnails to "boost clicks" 
   — that breaks the fact-check contract from 03.
@@ -251,7 +250,7 @@ If the video needs changes:
 Give the user this checklist in the report, so they can publish 
 confidently:
 
-- [ ] Watched final.mp4 end-to-end
+- [ ] Watched 08_exports/final.mp4 end-to-end
 - [ ] Thumbnail readable at 320×180
 - [ ] Title ≤ 70 chars, matches the video
 - [ ] Description front-loaded
@@ -259,7 +258,7 @@ confidently:
 - [ ] Subtitles correct (if delivered)
 - [ ] AI disclosure present (if AI was used and platform requires it)
 - [ ] Music licenses documented
-- [ ] Archive project folder (assets/, all .md, delivery-manifest.md)
+- [ ] Archive project folder (04_media/, 05_audio/, 07_edit/, 08_exports/, 09_reports/, all .md, 09_reports/delivery_manifest.md)
 
 ## Handoff — the skill is complete
 

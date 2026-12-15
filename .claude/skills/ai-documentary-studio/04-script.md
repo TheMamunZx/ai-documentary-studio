@@ -1,12 +1,12 @@
 # 04 — Script Writing
 
 Inputs:
-  - documentary-projects/<slug>/plan.md (acts, durations, style)
-  - documentary-projects/<slug>/fact-check.md (which claims are usable)
-  - documentary-projects/<slug>/research.md (quotes, context)
-Output: documentary-projects/<slug>/script.md
-Gate: 05-shot-list.md is BLOCKED until script.md is complete and 
-      approved by the user.
+  - documentary-projects/<slug>/00_brief/project_brief.yaml (acts, durations, style)
+  - documentary-projects/<slug>/01_research/claim_register.csv (which claims are usable)
+  - documentary-projects/<slug>/01_research/research_notes.md (quotes, context)
+Output: documentary-projects/<slug>/02_script/master_script.md
+Gate: 03_storyboard/shot_list.md is prepared once 02_script/master_script.md is complete; 
+      auto-proceed (this is a free, reversible writing stage — no user approval required).
 
 ## The one rule that overrides everything
 
@@ -31,7 +31,7 @@ Words-per-minute reference (narration, not dialogue):
   - Energetic/explainer:         170 wpm
   - Fast-paced reel:             180 wpm
 
-Pick ONE speed per project (state it at the top of script.md), 
+Pick ONE speed per project (state it at the top of 02_script/master_script.md), 
 then multiply by target length. Example:
   - Target: 480s (8 min) × 150 wpm / 60 = 1,200 words of narration.
   - If short-form: 60s × 180 wpm / 60 = 180 words.
@@ -43,7 +43,7 @@ than the chosen speed.
 
 ## Structure — long-form (≥ 5 min)
 
-Act structure (matching plan.md):
+Act structure (matching 00_brief/project_brief.yaml):
   - Cold open (10–20% of runtime) — hook the viewer with stakes or 
     a striking image, no context yet
   - Act 1 — establish the world, the question, the "before"
@@ -70,15 +70,15 @@ Rules for short-form:
   - No slow intros. No "Hi, welcome back." No "In today's video."
   - Vertical (9:16) is the default; text on screen in the top third.
 
-## Script format (write script.md like this)
+## Script format (write 02_script/master_script.md like this)
 
 # Script — <working title>
 
 - Target length: 480s (8:00)
 - Narration speed: 150 wpm
 - Narration word budget: 1,080 words
-- Language: <from brief.md>
-- Voice tone: <from plan.md>
+- Language: <from 00_brief/project_brief.yaml>
+- Voice tone: <from 00_brief/project_brief.yaml>
 
 ---
 
@@ -121,7 +121,7 @@ Rules for short-form:
 - Total claims used: N
 - All VERIFIED? YES / NO (if NO, list which are LIKELY/DISPUTED 
   and how they were handled)
-- Any claims dropped from 03? <list, or "none">
+- Any claims dropped from 03-fact-check.md / claim_register.csv? <list, or "none">
 
 ## Writing rules — what makes a documentary script good
 
@@ -151,7 +151,7 @@ Rules for short-form:
 
 ## Anti-patterns
 
-- Do NOT write narration that isn't backed by fact-check.md.
+- Do NOT write narration that isn't backed by claim_register.csv.
 - Do NOT use first person ("I", "we") unless the brief explicitly 
   requested a personal narrator.
 - Do NOT use clichés: "In a world where…", "Little did they know…", 
@@ -160,13 +160,13 @@ Rules for short-form:
    cut it to fit.
 - Do NOT write dialogue unless the user explicitly asked for 
    re-enactments with real quotes.
-- Do NOT proceed to 05-shot-list.md until the user confirms the script.
+- Do NOT proceed to 03_storyboard/shot_list.md until 02_script/master_script.md is complete.
 
 ## Handoff to 05-shot-list.md
 
 Once the user approves the script:
-  - The script.md file is now FROZEN — do not silently change it
+  - The 02_script/master_script.md file is now FROZEN — do not silently change it
   - Any further changes must be tracked in a "revisions" section at 
     the bottom
-  - 05-shot-list.md will read script.md scene by scene and produce 
+  - 03_storyboard/shot_list.md will read 02_script/master_script.md scene by scene and produce 
     a matching shot list

@@ -1,21 +1,21 @@
 # 07 — Voiceover
 
 Inputs:
-  - documentary-projects/<slug>/script.md (narration text)
-  - documentary-projects/<slug>/plan.md (voice tone, language)
-  - documentary-projects/<slug>/brief.md (narrator preference)
+  - documentary-projects/<slug>/02_script/master_script.md (narration text)
+  - documentary-projects/<slug>/00_brief/project_brief.yaml (voice tone, language)
+  - documentary-projects/<slug>/00_brief/project_brief.yaml (narrator preference)
 Output:
-  - documentary-projects/<slug>/assets/voice/*.wav
-  - documentary-projects/<slug>/voice-manifest.md
+  - documentary-projects/<slug>/05_audio/voiceover/*.wav
+  - documentary-projects/<slug>/05_audio/voiceover_manifest.csv
 Gate: 08-assembly.md is BLOCKED until every narration line in 
-      script.md has a delivered audio segment.
+      02_script/master_script.md has a delivered audio segment.
 
 ## Goal
 
 Turn the narration text into broadcast-quality voiceover that:
-  - matches the tone in plan.md
-  - respects language and pronunciation from brief.md
-  - syncs to the timing plan in script.md
+  - matches the tone in 00_brief/project_brief.yaml
+  - respects language and pronunciation from 00_brief/project_brief.yaml
+  - syncs to the timing plan in 02_script/master_script.md
   - has clean audio (no clipping, no room noise, no artifacts)
 
 ## Voice selection
@@ -33,11 +33,11 @@ Before generating any audio, decide:
    - Pace (slow / medium / energetic)
    - Pitch (low / medium / high)
 
-3. Document choice in plan.md or at the top of voice-manifest.md.
+3. Document choice in 00_brief/project_brief.yaml or at the top of 05_audio/voiceover_manifest.csv.
 
 ## Language and pronunciation
 
-- Language follows brief.md. Do not switch.
+- Language follows 00_brief/project_brief.yaml. Do not switch.
 - If language is Hindi, use Devanagari in the TTS input — do NOT 
   romanize (it introduces errors).
 - For proper nouns, provide pronunciation hints:
@@ -50,12 +50,12 @@ Before generating any audio, decide:
 ## Timing sync
 
 The script gives you:
-  - Per-scene duration in script.md
+  - Per-scene duration in 02_script/master_script.md
   - Total narration word budget
 
 Before generating:
 1. For each line, estimate duration at the chosen WPM.
-2. Sum per scene. Compare to scene duration in script.md.
+2. Sum per scene. Compare to scene duration in 02_script/master_script.md.
 3. If TTS audio comes out > 5% over the scene duration, either:
    - Split the line across two TTS calls at a natural break
    - Adjust pacing (TTS speed parameter) within ±10%
@@ -65,10 +65,10 @@ Do NOT let TTS drift accumulate across scenes.
 
 ## Generation protocol
 
-For each scene in script.md, in order:
+For each scene in 02_script/master_script.md, in order:
 
 ### Step 1 — Extract the narration text
-Use the "Full narration text" section at the bottom of script.md, 
+Use the "Full narration text" section at the bottom of 02_script/master_script.md, 
 or the NARRATION lines per scene. Do NOT paraphrase.
 
 ### Step 2 — Prepare the TTS input
@@ -95,14 +95,14 @@ Before accepting, check:
 If any check fails, regenerate that segment only.
 
 ### Step 5 — Save with the scene ID
-    assets/voice/<scene_id>.wav
-    Example: assets/voice/1.1.wav
+    05_audio/voiceover/<scene_id>.wav
+    Example: 05_audio/voiceover/1.1.wav
 
 Combine short lines within a scene into ONE file — do not deliver 
 one file per sentence unless the user wants it.
 
 ### Step 6 — Log it
-Append to voice-manifest.md.
+Append to 05_audio/voiceover_manifest.csv.
 
 ## Audio specs (mandatory)
 
@@ -113,7 +113,7 @@ Append to voice-manifest.md.
 - Loudness target: -16 LUFS (integration), -1 dBTP true peak
 - No background music in this file — music is added at 08
 
-## Output — voice-manifest.md
+## Output - 05_audio/voiceover_manifest.csv
 
 # Voice manifest — <working title>
 
@@ -128,7 +128,7 @@ Append to voice-manifest.md.
 ## Segments
 
 ### 1.1 — Cold open (45s)
-- File: assets/voice/1.1.wav
+- File: 05_audio/voiceover/1.1.wav
 - Actual duration: 44.8s
 - Target duration: 45.0s
 - Drift: -0.2s (within tolerance)
@@ -161,7 +161,7 @@ Append to voice-manifest.md.
 - Do NOT deliver MP3 or AAC — always WAV for editing.
 - Do NOT let one TTS segment sit 15% over budget — split or 
   regenerate.
-- Do NOT proceed to 08-assembly.md until voice-manifest.md shows 
+- Do NOT proceed to 08-assembly.md until 05_audio/voiceover_manifest.csv shows 
   every scene's audio delivered and QC-passed.
 - Do NOT romanize Hindi/Devanagari input — always use the script 
   the TTS supports natively.
@@ -171,6 +171,6 @@ Append to voice-manifest.md.
 When complete:
 1. Report: "N segments delivered, total Xs, drift ±Ys vs target."
 2. Show the timing summary and any flagged items.
-3. Ask: "Audio approved? Proceed to assembly?"
+3. Proceed to 08-assembly.md automatically (free, reversible stage — no user approval required).
 4. 08-assembly.md will combine: voice segments, visual assets 
-   from 06, and music/SFX per plan.md.
+   from 06, and music/SFX per 00_brief/project_brief.yaml.

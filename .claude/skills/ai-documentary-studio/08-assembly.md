@@ -1,31 +1,31 @@
 # 08 — Assembly / Editing
 
 Inputs:
-  - documentary-projects/<slug>/script.md (frozen)
-  - documentary-projects/<slug>/shots.md (frozen)
-  - documentary-projects/<slug>/visual-manifest.md (all assets delivered)
-  - documentary-projects/<slug>/voice-manifest.md (all audio delivered)
-  - documentary-projects/<slug>/plan.md (music, SFX, transitions)
+  - documentary-projects/<slug>/02_script/master_script.md (frozen)
+  - documentary-projects/<slug>/03_storyboard/shot_list.md (frozen)
+  - documentary-projects/<slug>/04_media/media_manifest.csv (all assets delivered)
+  - documentary-projects/<slug>/05_audio/voiceover_manifest.csv (all audio delivered)
+  - documentary-projects/<slug>/00_brief/project_brief.yaml (music, SFX, transitions)
 Output:
-  - documentary-projects/<slug>/assets/assembly/timeline.json
-  - documentary-projects/<slug>/assets/assembly/mix.wav
-  - documentary-projects/<slug>/assets/assembly/draft.mp4
-Gate: 09-qa.md is BLOCKED until draft.mp4 exists and plays.
+  - documentary-projects/<slug>/07_edit/project_files/timeline.json
+  - documentary-projects/<slug>/07_edit/project_files/mix.wav
+  - documentary-projects/<slug>/07_edit/project_files/draft.mp4
+Gate: 09-qa.md is BLOCKED until 07_edit/project_files/draft.mp4 exists and plays.
 
 ## Goal
 
 Combine visuals + voice + music + SFX into a single timeline, then 
-render a draft video that matches script.md timing exactly. This 
+render a draft video that matches 02_script/master_script.md timing exactly. This 
 stage produces a DRAFT, not the final — QA may reject and send back.
 
 ## Before editing anything
 
-1. Read script.md, shots.md, visual-manifest.md, voice-manifest.md.
-2. Verify every scene in script.md has:
-   - at least one asset in visual-manifest.md (or an approved 
+1. Read 02_script/master_script.md, 03_storyboard/shot_list.md, 04_media/media_manifest.csv, 05_audio/voiceover_manifest.csv.
+2. Verify every scene in 02_script/master_script.md has:
+   - at least one asset in 04_media/media_manifest.csv (or an approved 
      "unavailable" note)
-   - exactly one voice file in voice-manifest.md
-3. Verify shot durations in shots.md sum to scene durations ±1s.
+   - exactly one voice file in 05_audio/voiceover_manifest.csv
+3. Verify shot durations in 03_storyboard/shot_list.md sum to scene durations ±1s.
 4. Verify voice durations match scene durations ±5%.
 5. If any check fails → STOP and report to the user before editing.
 
@@ -44,24 +44,24 @@ Timeline schema:
   "aspect_ratio": "16:9",
   "tracks": {
     "video": [
-      {"start": 0.0, "end": 8.0, "asset": "assets/clips/1.1.1.mp4",
+      {"start": 0.0, "end": 8.0, "asset": "04_media/videos/1.1.1.mp4",
        "transition_in": "cut", "transition_out": "fade", 
        "transition_out_duration": 0.5},
       ...
     ],
     "voice": [
-      {"start": 0.0, "end": 44.8, "asset": "assets/voice/1.1.wav",
+      {"start": 0.0, "end": 44.8, "asset": "05_audio/voiceover/1.1.wav",
        "gain_db": 0.0},
       ...
     ],
     "music": [
-      {"start": 0.0, "end": 45.0, "asset": "assets/music/theme.wav",
+      {"start": 0.0, "end": 45.0, "asset": "05_audio/music_sfx/theme.wav",
        "gain_db": -18.0, "fade_in": 1.0, "fade_out": 2.0},
       ...
     ],
     "sfx": [
       {"start": 12.0, "end": 13.5, 
-       "asset": "assets/sfx/water.wav", "gain_db": -12.0},
+       "asset": "05_audio/music_sfx/water.wav", "gain_db": -12.0},
       ...
     ],
     "text": [
@@ -91,7 +91,7 @@ video. If voice runs 4.2s and the shot is 4.0s, extend the shot
 
 ### Rule 2 — Every cut has a reason
 No cut "because it's time". Cut on:
-  - a change of scene (script.md marks these)
+  - a change of scene (02_script/master_script.md marks these)
   - a beat/pause in voice
   - a motion match (boat exits left, next clip enters left)
   - a musical downbeat
@@ -134,7 +134,7 @@ back to 05, do not patch with a title card.
 Write the complete timeline.json first. Do NOT render yet.
 
 ### Step 2 — Build the audio mix
-Create assets/assembly/mix.wav:
+Create 07_edit/project_files/mix.wav:
 - Stereo 48kHz 24-bit
 - Voice + music + SFX combined
 - Apply the gain rules above
@@ -146,16 +146,16 @@ Use ffmpeg:
 
     ffmpeg -i voice.wav -i music.wav -i sfx.wav \\
       -filter_complex "[0:a][1:a][2:a]amix=inputs=3:weights=1 0.3 0.5[m]" \\
-      -map "[m]" -c:a pcm_s24le -ar 48000 -ac 2 mix.wav
+      -map "[m]" -c:a pcm_s24le -ar 48000 -ac 2 07_edit/project_files/mix.wav
 
 ### Step 3 — Render the draft video
-Use ffmpeg (deterministic — no GUI editors) to build draft.mp4:
+Use ffmpeg (deterministic — no GUI editors) to build 07_edit/project_files/draft.mp4:
 
     ffmpeg -f concat -safe 0 -i video_parts.txt \\
-           -i mix.wav \\
+           -i 07_edit/project_files/mix.wav \\
            -c:v libx264 -crf 18 -pix_fmt yuv420p \\
            -c:a aac -b:a 320k \\
-           -shortest draft.mp4
+           -shortest 07_edit/project_files/draft.mp4
 
 Rules:
 - CRF 18 for drafts (good quality, fast)
@@ -168,7 +168,7 @@ Rules:
 
 ### Step 4 — Verify the draft
 Before declaring assembly done:
-- [ ] draft.mp4 exists and plays (ffprobe returns duration > 0)
+- [ ] 07_edit/project_files/draft.mp4 exists and plays (ffprobe returns duration > 0)
 - [ ] Duration matches timeline.json duration ±0.5s
 - [ ] Audio present (ffprobe shows audio stream)
 - [ ] Video stream present and has correct resolution
@@ -180,26 +180,26 @@ a broken draft.
 
 ## Output files
 
-- assets/assembly/timeline.json — the edit decision list
-- assets/assembly/mix.wav — combined audio, ready to re-mux
-- assets/assembly/draft.mp4 — draft video for QA
+- 07_edit/project_files/timeline.json - the edit decision list → 07_edit/project_files/timeline.json
+- 07_edit/project_files/mix.wav - combined audio → 07_edit/project_files/mix.wav
+- 07_edit/project_files/draft.mp4 - draft video → 07_edit/project_files/draft.mp4
 
 ## Anti-patterns
 
 - Do NOT grade or filter the video here — that's QA-approved later.
-- Do NOT add music that isn't in plan.md.
+- Do NOT add music that isn't in 00_brief/project_brief.yaml.
 - Do NOT change script or shot decisions silently — any deviation 
   must be logged in timeline.json under "deviations".
 - Do NOT use Premiere/DaVinci/GUI tools — the pipeline must be 
   reproducible via ffmpeg. If a user wants GUI editing, that's a 
   separate workflow outside this skill.
-- Do NOT proceed to 09-qa.md until draft.mp4 plays cleanly.
+- Do NOT proceed to 09-qa.md until 07_edit/project_files/draft.mp4 plays cleanly.
 - Do NOT "improve" the edit while rendering. Freeze decisions first.
 
 ## Handoff to 09-qa.md
 
-When draft.mp4 is ready:
+When 07_edit/project_files/draft.mp4 is ready:
 1. Report: "Draft ready: Ns, X cuts, Y music cues, Z SFX."
 2. Show the timeline summary (total video/voice/music/sfx durations).
-3. Ask: "Review the draft. Proceed to QA?"
+3. Proceed to 09-qa.md automatically (free, reversible stage — no user approval required).
 4. 09-qa.md will apply the full checklist before delivery.

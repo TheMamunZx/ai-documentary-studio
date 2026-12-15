@@ -1,9 +1,9 @@
 # 03 — Fact Checking
 
-Input: documentary-projects/<slug>/research.md (from 02-research.md)
-Output: documentary-projects/<slug>/fact-check.md
+Input: documentary-projects/<slug>/01_research/research_notes.md (from 02-research.md)
+Output: documentary-projects/<slug>/01_research/claim_register.csv (verdicts recorded per claim)
 Gate: Script writing (04-script.md) is BLOCKED until every claim in 
-research.md has a verdict.
+01_research/research_notes.md has a verdict in claim_register.csv.
 
 ## Goal
 
@@ -14,7 +14,7 @@ dropped, or flagged.
 ## How to fact-check
 
 ### 1. Extract every factual claim
-Read research.md line by line. Every declarative sentence is a candidate 
+Read research_notes.md line by line. Every declarative sentence is a candidate 
 claim. List them in fact-check.md.
 
 ### 2. Assign a verdict to each claim (6 outcomes)
@@ -29,7 +29,7 @@ claim. List them in fact-check.md.
 
 ### 2b. Map verdict to script action (mandatory)
 
-Every claim's verdict determines how it appears in 04-script.md:
+Every claim's verdict determines how it appears in 02_script/master_script.md:
 
 | Verdict | Action in script |
 |---------|------------------|
@@ -116,5 +116,5 @@ This log shows the user exactly what changed and why.
 - Do NOT mark a claim VERIFIED because the AI "knows" it's true.
 - Do NOT skip verification because the source is "reputable."
 - Do NOT hide disputed claims — surface them.
-- Do NOT proceed to 04-script.md until fact-check.md exists and 
+- Do NOT proceed to 02_script/master_script.md until claim_register.csv exists and 
   every claim has a verdict.

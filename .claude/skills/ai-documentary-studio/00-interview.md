@@ -1,8 +1,8 @@
 # 00 — Interview the User
 
 Do NOT write a single line of script, do NOT generate any visual, 
-do NOT call any AI tool until this interview is complete and brief.md 
-is written. Ask, don't assume.
+do NOT call any AI tool until this interview is complete and 
+00_brief/project_brief.yaml is written. Ask, don't assume.
 
 ## How to interview
 
@@ -14,7 +14,7 @@ is written. Ask, don't assume.
   clearly what you chose.
 - If the user says "I don't know" → offer 2–3 options with pros/cons.
 - Never ask more than 6 questions in one round.
-- At the end of round 3, write documentary-projects/<slug>/brief.md 
+- At the end of round 3, write documentary-projects/<slug>/00_brief/project_brief.yaml 
   and read it back to the user.
 
 ## Round 1 — The video itself (always ask)
@@ -74,18 +74,18 @@ is written. Ask, don't assume.
 
 ## Output of this stage
 
-Write documentary-projects/<slug>/brief.md with:
+Write documentary-projects/<slug>/00_brief/project_brief.yaml with:
 - One-paragraph summary of the video
 - Every answer, verbatim
 - Every default you chose (marked clearly as [DEFAULT])
 - Any open questions the user deferred
 
-Then say: "Brief ready. Next I'll propose a plan in plan.md. 
+Then say: "Brief/plan ready in 00_brief/project_brief.yaml. 
 Reply OK to proceed, or tell me what to change."
 
 ## Anti-patterns (do NOT do these)
 
-- Do NOT start research before brief.md is written.
+- Do NOT start research before 00_brief/project_brief.yaml is written.
 - Do NOT skip Round 3 (production constraints) — budget and 
   deadline change everything.
 - Do NOT ask all 25 questions in one message.

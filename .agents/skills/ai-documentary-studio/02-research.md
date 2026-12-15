@@ -1,7 +1,7 @@
 # 02 — Research
 
-Input: documentary-projects/<slug>/brief.md, plan.md
-Output: documentary-projects/<slug>/research.md
+Input: documentary-projects/<slug>/00_brief/project_brief.yaml
+Output: documentary-projects/<slug>/01_research/research_notes.md
 Gate: Do NOT proceed to 03-fact-check.md until every research question 
 from the plan is answered or marked UNANSWERABLE.
 
@@ -14,7 +14,7 @@ an assumption waiting to be caught by QA.
 ## How to research
 
 ### 1. Start from the plan's research questions
-For each question in plan.md section 3, create a heading in research.md. 
+For each question in 00_brief/project_brief.yaml section 3, create a heading in research_notes.md. 
 Do not add new questions without telling the user.
 
 ### 2. Source hierarchy (always prefer higher)
@@ -69,7 +69,7 @@ For every CONTROVERSIAL claim (politics, health, causation, tragedy):
 
 ### 6. Open questions
 If a research question cannot be answered with available sources:
-- Mark it as UNANSWERABLE in research.md
+- Mark it as UNANSWERABLE in research_notes.md
 - Explain why (paywall? no research exists? contradictory?)
 - Tell the user — they may drop it or find a source
 
@@ -81,7 +81,7 @@ If a research question cannot be answered with available sources:
 - Do NOT use AI tools as primary sources. AI can summarize, but the 
   summary must be traceable to an actual source.
 
-## Output format (research.md)
+## Output format (research_notes.md)
 
 For each research question:
 ### Q1: [question text]
@@ -95,11 +95,12 @@ Repeat for all questions in the plan.
 
 ## Handoff
 
-When research.md is complete:
+When research_notes.md is complete:
 1. Report to the user: "Research done — N questions answered, M partial, 
    K unanswerable."
-2. Ask: "Proceed to fact-checking?"
-3. If UNANSWERABLE > 0, explain what you'll do about it before moving on.
+2. Proceed to fact-checking automatically (free, reversible stage). 
+   If UNANSWERABLE > 0, explain what you'll do about it and note the 
+   open questions in 01_research/open_questions.md before moving on.
 
 ## Anti-patterns
 

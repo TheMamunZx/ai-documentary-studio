@@ -1,19 +1,19 @@
 # 05 — Shot List
 
-Input:  documentary-projects/<slug>/script.md (frozen, approved)
-Output: documentary-projects/<slug>/shots.md
-Gate: 06-visuals.md is BLOCKED until shots.md covers every scene 
-      in script.md.
+Input:  documentary-projects/<slug>/02_script/master_script.md (frozen)
+Output: documentary-projects/<slug>/03_storyboard/shot_list.md
+Gate: 06-visuals.md proceeds once 03_storyboard/shot_list.md covers every scene 
+      in 02_script/master_script.md.
 
 ## Goal
 
-Convert every scene in script.md into a shot-by-shot plan that 
+Convert every scene in 02_script/master_script.md into a shot-by-shot plan that 
 06-visuals.md can execute. A shot is the smallest visual unit — 
 one image, one clip, or one stock/archival piece.
 
 ## Rules
 
-1. Every scene in script.md must have at least one shot.
+1. Every scene in 02_script/master_script.md must have at least one shot.
 2. Every shot must have a duration in seconds.
 3. Sum of shot durations in a scene MUST equal that scene's duration.
 4. Every shot must specify WHERE the visual comes from:
@@ -35,10 +35,9 @@ Use a hierarchical ID that mirrors the script:
   ...
 
 This lets 06-visuals.md fetch the right asset for the right moment.
-
 ## Visual continuity anchors
 
-At the TOP of shots.md, define:
+At the TOP of 03_storyboard/shot_list.md, define:
 - Style anchor — one paragraph describing the overall look 
   (colour palette, lighting, lens language, grain, era)
 - Recurring subjects — for each character/place/object that 
@@ -54,7 +53,7 @@ At the TOP of shots.md, define:
 is how you avoid visual drift (character changing faces, river 
 changing colour).
 
-## Shot list format (write shots.md like this)
+## Shot list format (write 03_storyboard/shot_list.md like this)
 
 # Shots — <working title>
 
@@ -154,15 +153,15 @@ changing colour).
 
 ## Quality checks before handoff
 
-Before declaring shots.md complete:
-- [ ] Every scene in script.md has at least one shot
+Before declaring 03_storyboard/shot_list.md complete:
+- [ ] Every scene in 02_script/master_script.md has at least one shot
 - [ ] Every scene's shot durations sum to the scene duration ±1s
 - [ ] Every shot has a source type and (if generated) a prompt
 - [ ] Every recurring subject has a reference description in 
       "Recurring subjects"
-- [ ] Style anchor is written and consistent with plan.md
+- [ ] Style anchor is written and consistent with 00_brief/project_brief.yaml
 - [ ] Coverage summary shows realistic totals for the budget 
-      in plan.md
+      in 00_brief/project_brief.yaml
 - [ ] Gaps section lists anything unresolved
 
 If any check fails, fix before moving to 06-visuals.md.
@@ -173,18 +172,17 @@ If any check fails, fix before moving to 06-visuals.md.
 - Do NOT reuse the exact same prompt for visually different shots.
 - Do NOT skip the continuity anchors — without them, 06-visuals.md 
   will produce a drifting, "AI slop" video.
-- Do NOT mix aspect ratios unless plan.md explicitly requires it.
+- Do NOT mix aspect ratios unless 00_brief/project_brief.yaml explicitly requires it.
 - Do NOT start generating assets (that's 06) from this file — 
   this file is planning only.
-- Do NOT exceed the estimated budget in plan.md without telling 
+- Do NOT exceed the estimated budget in 00_brief/project_brief.yaml without telling 
   the user.
 
 ## Handoff to 06-visuals.md
 
-When shots.md is complete:
+When 03_storyboard/shot_list.md is complete:
   1. Report to user: "N shots planned across M scenes, K need 
      generation, J are archival/stock."
   2. Show the coverage summary and estimated cost.
-  3. Ask: "Proceed to generate visuals?"
-  4. If user approves, 06-visuals.md starts, using the exact 
-     prompts in shots.md as its source of truth.
+  3. Proceed to 06-visuals.md automatically (free, reversible stage — no user approval required).
+  4. 06-visuals.md starts, using the exact prompts in 03_storyboard/shot_list.md as its source of truth.
