@@ -722,7 +722,7 @@ python .claude/skills/ai-documentary-studio/scripts/validate_project.py document
 
 ## License
 
-No license is currently declared. **Do not assume redistribution or reuse rights** until a license is selected and added by the repository owner.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 

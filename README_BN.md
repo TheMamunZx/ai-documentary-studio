@@ -66,3 +66,7 @@ python .claude/skills/ai-documentary-studio/scripts/validate_project.py document
 ```
 
 Validation কেবল folder/CSV/SRT structure পরীক্ষা করে; factual truth, copyright clearance বা video quality নিশ্চিত করে না।
+
+## License
+
+এই প্রকল্পটি MIT License-এর অধীনে লাইসেন্সপ্রাপ্ত। বিস্তারিত জানতে [LICENSE](LICENSE) ফাইলটি দেখুন।
