@@ -130,11 +130,30 @@ back to 05, do not patch with a title card.
 
 ## Render protocol
 
+Use `scripts/assemble_video.py` (stdlib only) as the primary assembly tool. It reads
+`04_media/media_manifest.csv` (or the `04_media/videos/` / `04_media/images/` folders)
+and `05_audio/voiceover_manifest.csv` (or `05_audio/voiceover/` / `05_audio/music_sfx/`),
+then renders to `08_exports/final.mp4` at 1920×1080, 30fps, H.264 + AAC with
+`-movflags +faststart`.
+
+Always run `--dry-run` first to validate inputs and print the exact ffmpeg command;
+only execute once the dry-run passes:
+
+    python scripts/assemble_video.py --project-dir documentary-projects/<slug> --dry-run --output 07_edit/project_files/draft.mp4
+    python scripts/assemble_video.py --project-dir documentary-projects/<slug> --output 07_edit/project_files/draft.mp4
+
+Optional flags:
+- `--burn-subtitles` — burn SRT from `06_subtitles/hindi_subtitles.srt` (or `--srt-path`)
+- `--no-normalize-audio` — disable EBU R128 loudness normalization (on by default)
+- `--output <path>` — override the default `08_exports/final.mp4`
+
 ### Step 1 — Build timeline.json
 Write the complete timeline.json first. Do NOT render yet.
 
 ### Step 2 — Build the audio mix
-Create 07_edit/project_files/mix.wav:
+Create 07_edit/project_files/mix.wav (or let assemble_video.py handle mixing via its
+loudnorm/amix filter chain):
+
 - Stereo 48kHz 24-bit
 - Voice + music + SFX combined
 - Apply the gain rules above
@@ -142,14 +161,21 @@ Create 07_edit/project_files/mix.wav:
 - True peak: below -1 dBTP
 - Save WAV, not MP3
 
-Use ffmpeg:
+Reference mix command (assemble_video.py applies equivalent normalization automatically):
 
     ffmpeg -i voice.wav -i music.wav -i sfx.wav \\
       -filter_complex "[0:a][1:a][2:a]amix=inputs=3:weights=1 0.3 0.5[m]" \\
       -map "[m]" -c:a pcm_s24le -ar 48000 -ac 2 07_edit/project_files/mix.wav
 
 ### Step 3 — Render the draft video
-Use ffmpeg (deterministic — no GUI editors) to build 07_edit/project_files/draft.mp4:
+Render with assemble_video.py (primary) rather than ad-hoc ffmpeg commands:
+
+    python scripts/assemble_video.py --project-dir documentary-projects/<slug> --dry-run --output 07_edit/project_files/draft.mp4
+    python scripts/assemble_video.py --project-dir documentary-projects/<slug> --output 07_edit/project_files/draft.mp4
+
+This produces 07_edit/project_files/draft.mp4 at 1920×1080, 30fps, H.264 + AAC with
+-movflags +faststart, muxing audio and video in one pass to avoid drift. The equivalent
+manual ffmpeg reference (kept for audit) is:
 
     ffmpeg -f concat -safe 0 -i video_parts.txt \\
            -i 07_edit/project_files/mix.wav \\
@@ -158,13 +184,11 @@ Use ffmpeg (deterministic — no GUI editors) to build 07_edit/project_files/dra
            -shortest 07_edit/project_files/draft.mp4
 
 Rules:
-- CRF 18 for drafts (good quality, fast)
+- assemble_video.py normalizes resolutions/frame rates internally; do not hand-edit
+  video_parts.txt unless overriding its output.
 - Never use CRF < 16 for a draft — wastes time
-- mux audio and video in the same pass — avoids drift
-- If parts have different resolutions, normalize to the timeline 
-  resolution BEFORE concat (ffmpeg scale filter)
-- If parts have different fps, normalize to the timeline fps BEFORE 
-  concat
+- If parts have different resolutions, normalize to the timeline resolution before concat
+- If parts have different fps, normalize to the timeline fps before concat
 
 ### Step 4 — Verify the draft
 Before declaring assembly done:
