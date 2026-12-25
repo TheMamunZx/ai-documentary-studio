@@ -1,5 +1,5 @@
 {
-  "library": "ai-video-production-skills",
+  "library": "ai-documentary-studio",
   "discoverable_skill_count": 1,
   "master_skill": "ai-documentary-studio",
   "internal_specialist_modules": [
@@ -23,7 +23,7 @@
     "17-voice-generation"
   ],
   "runtime_requirements": [
-    "Claude Code or OpenCode with skill discovery",
+    "Claude Code, OpenCode, Codex, or Antigravity with skill discovery",
     "filesystem and shell access",
     "configured media providers for actual generation",
     "FFmpeg or an editor for actual rendering"

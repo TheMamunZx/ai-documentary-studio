@@ -35,14 +35,17 @@ elif claude_tree != agents_tree:
     only_agents = sorted(set(agents_tree) - set(claude_tree))
     differing = sorted(k for k in set(claude_tree) & set(agents_tree) if claude_tree[k] != agents_tree[k])
     errors.append(f'.agents skill out of sync with .claude skill: only in .claude={only_claude}, only in .agents={only_agents}, differing={differing}')
-# Readme local relative links
-readme=(ROOT/'README.md').read_text(encoding='utf-8')
-for link in re.findall(r'\]\(([^)]+)\)', readme):
-    if link.startswith(('http://','https://','#','mailto:')): continue
-    target=(ROOT/link.split('#',1)[0]).resolve()
-    if not target.exists(): errors.append(f'Broken README path: {link}')
+# Readme local relative links (README.md and README_BN.md)
+for readme_name in ('README.md', 'README_BN.md'):
+    readme_path = ROOT / readme_name
+    if not readme_path.exists(): continue
+    readme_text = readme_path.read_text(encoding='utf-8')
+    for link in re.findall(r'\]\(([^)]+)\)', readme_text):
+        if link.startswith(('http://','https://','#','mailto:')): continue
+        target=(ROOT/link.split('#',1)[0]).resolve()
+        if not target.exists(): errors.append(f'Broken {readme_name} path: {link}')
 # scripts syntax check
-for p in [BASE/'scripts'/'new_project.py', BASE/'scripts'/'validate_project.py', ROOT/'scripts'/'validate_library.py']:
+for p in [BASE/'scripts'/'new_project.py', BASE/'scripts'/'validate_project.py', BASE/'scripts'/'check_env.py', BASE/'scripts'/'assemble_video.py', ROOT/'scripts'/'validate_library.py']:
     if p.exists():
         import py_compile
         try: py_compile.compile(str(p), doraise=True)

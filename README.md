@@ -2,18 +2,18 @@
 
 ![AI Documentary Studio](./assets/readme-banner.png)
 
-<div style="background: #0D1117; padding: 20px 0;">
+<div>
 
 [![Master Skill](https://img.shields.io/badge/Master_Skill-1-C5D0DC?style=for-the-badge&labelColor=0D1117)](#master-skill)
 [![Internal Modules](https://img.shields.io/badge/Internal_Modules-18-C5D0DC?style=for-the-badge&labelColor=0D1117)](#specialist-modules)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-C5D0DC?style=for-the-badge&labelColor=0D1117)](#claude-code-setup)
 [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-C5D0DC?style=for-the-badge&labelColor=0D1117)](#opencode-setup)
-[![CI](https://img.shields.io/badge/CI-passing-C5D0DC?style=for-the-badge&labelColor=0D1117)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/TheMamunZx/ai-documentary-studio/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0D1117&color=C5D0DC)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C5D0DC?style=for-the-badge&labelColor=0D1117)](LICENSE)
 
 </div>
 
-<p style="color: #9BA8B7; font-size: 1.2em; margin: 20px 0;">
+<p>
 <b>One skill. One prompt. One coordinated documentary workflow.</b>
 </p>
 
@@ -27,16 +27,8 @@
 
 **AI Documentary Studio** is a single advanced agent skill for Claude Code and OpenCode that orchestrates complete documentary production from a single invocation. Invoke `ai-documentary-studio` once; it coordinates research, fact-checking, scriptwriting, storyboarding, visual prompts, media generation, Hindi voiceover, sound design, subtitles, editing, rendering, quality control, rights tracking, and YouTube packaging through internal specialist playbooks.
 
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
-<tr>
-<td style="color: #FFFFFF; padding: 15px; border-bottom: 1px solid #C5D0DC;"><b>⚠️ Important</b></td>
-</tr>
-<tr>
-<td style="color: #9BA8B7; padding: 15px;">
-This repository contains instructions, workflows, templates, and helper scripts. It does <b>not</b> include AI models, paid API credits, image/video generation services, TTS subscriptions, or an editing application. Actual media generation and final rendering depend on tools and providers configured in your environment.
-</td>
-</tr>
-</table>
+> [!IMPORTANT]
+> This repository contains instructions, workflows, templates, and helper scripts. It does **not** include AI models, paid API credits, image/video generation services, TTS subscriptions, or an editing application. Actual media generation and final rendering depend on tools and providers configured in your environment.
 
 ---
 
@@ -88,9 +80,9 @@ All projects are saved under `documentary-projects/<slug>/`.
 
 ## What This Studio Can Do
 
-<table style="width: 100%; background: #0D1117;">
+<table>
 <tr>
-<td width="50%" style="padding: 20px; vertical-align: top; border-right: 1px solid #C5D0DC;">
+<td width="50%">
 
 ### 🎬 Full Production Pipeline
 - Research with fact verification
@@ -102,7 +94,7 @@ All projects are saved under `documentary-projects/<slug>/`.
 - Subtitle generation with QC
 
 </td>
-<td width="50%" style="padding: 20px; vertical-align: top;">
+<td width="50%">
 
 ### 🔍 Quality & Compliance
 - Evidence-based claim tracking
@@ -124,106 +116,106 @@ All projects are saved under `documentary-projects/<slug>/`.
 **One discoverable skill:** Users select **only** `ai-documentary-studio`. The 18 specialist modules below are **internal references** loaded by the master skill as needed—not 18 separately selectable skills.
 
 ### 📋 Pre-Production (3 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
-<tr style="background: #0D1117;">
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>00-production-control.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Orchestration, cost gates, provider inspection, status tracking</td>
+<table>
+<tr>
+<td><b>00-production-control.md</b></td>
+<td>Orchestration, cost gates, provider inspection, status tracking</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>01-research.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Source discovery, citation tracking, timeline construction</td>
+<td><b>01-research.md</b></td>
+<td>Source discovery, citation tracking, timeline construction</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>02-fact-checking.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">Claim verification, evidence grading, uncertainty handling</td>
+<td><b>02-fact-checking.md</b></td>
+<td>Claim verification, evidence grading, uncertainty handling</td>
 </tr>
 </table>
 
 ### ✍️ Content Creation (3 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>03-scriptwriting.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Hindi/multi-language narration, story structure, duration timing</td>
+<td><b>03-scriptwriting.md</b></td>
+<td>Hindi/multi-language narration, story structure, duration timing</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>04-storyboard.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Visual scene breakdown, shot planning, beat mapping</td>
+<td><b>04-storyboard.md</b></td>
+<td>Visual scene breakdown, shot planning, beat mapping</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>06-continuity.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">Visual consistency, character/setting tracking, style bible</td>
+<td><b>06-continuity.md</b></td>
+<td>Visual consistency, character/setting tracking, style bible</td>
 </tr>
 </table>
 
 ### 🎨 Visual Production (2 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>05-visual-prompting.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Cinematic prompt engineering for image/video generation</td>
+<td><b>05-visual-prompting.md</b></td>
+<td>Cinematic prompt engineering for image/video generation</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>07-media-generation.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">Provider routing, batch management, quality inspection</td>
+<td><b>07-media-generation.md</b></td>
+<td>Provider routing, batch management, quality inspection</td>
 </tr>
 </table>
 
 ### 🎙️ Audio Production (3 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>08-voiceover.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Narration recording, pronunciation, pacing, segmentation</td>
+<td><b>08-voiceover.md</b></td>
+<td>Narration recording, pronunciation, pacing, segmentation</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>09-audio-design.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Music selection, sound effects, audio cue sheets</td>
+<td><b>09-audio-design.md</b></td>
+<td>Music selection, sound effects, audio cue sheets</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>17-voice-generation.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">TTS provider integration, voice consistency, consent tracking</td>
+<td><b>17-voice-generation.md</b></td>
+<td>TTS provider integration, voice consistency, consent tracking</td>
 </tr>
 </table>
 
 ### 📝 Post-Production Text (1 module)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>10-subtitles.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">Subtitle generation, Devanagari handling, timing validation</td>
+<td><b>10-subtitles.md</b></td>
+<td>Subtitle generation, Devanagari handling, timing validation</td>
 </tr>
 </table>
 
 ### 🎞️ Editing & Rendering (2 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>11-editing.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Edit decision lists, timeline assembly, non-destructive workflow</td>
+<td><b>11-editing.md</b></td>
+<td>Edit decision lists, timeline assembly, non-destructive workflow</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>12-rendering.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">Export profiles, codec selection, FFmpeg integration</td>
+<td><b>12-rendering.md</b></td>
+<td>Export profiles, codec selection, FFmpeg integration</td>
 </tr>
 </table>
 
 ### ✅ Quality & Rights (2 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>13-quality-control.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Technical validation, A/V sync, black frame detection, metadata verification</td>
+<td><b>13-quality-control.md</b></td>
+<td>Technical validation, A/V sync, black frame detection, metadata verification</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>14-rights-audit.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">License tracking, attribution, consent documentation, rights clearance</td>
+<td><b>14-rights-audit.md</b></td>
+<td>License tracking, attribution, consent documentation, rights clearance</td>
 </tr>
 </table>
 
 ### 📦 Publishing (2 modules)
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="padding: 12px; color: #C5D0DC; border-bottom: 1px solid #C5D0DC;"><b>15-youtube-package.md</b></td>
-<td style="padding: 12px; color: #9BA8B7; border-bottom: 1px solid #C5D0DC;">Title, description, chapters, thumbnail briefs, upload checklist</td>
+<td><b>15-youtube-package.md</b></td>
+<td>Title, description, chapters, thumbnail briefs, upload checklist</td>
 </tr>
 <tr>
-<td style="padding: 12px; color: #C5D0DC;"><b>16-provider-routing.md</b></td>
-<td style="padding: 12px; color: #9BA8B7;">API capability inspection, model selection, cost estimation</td>
+<td><b>16-provider-routing.md</b></td>
+<td>API capability inspection, model selection, cost estimation</td>
 </tr>
 </table>
 
@@ -718,26 +710,26 @@ python .claude/skills/ai-documentary-studio/scripts/validate_project.py document
 
 ## Safety and Ethics
 
-<table style="width: 100%; background: #0D1117; border: 1px solid #C5D0DC;">
+<table>
 <tr>
-<td style="color: #C5D0DC; padding: 15px; border-bottom: 1px solid #C5D0DC;"><b>🔒 Credential Security</b></td>
-<td style="color: #9BA8B7; padding: 15px; border-bottom: 1px solid #C5D0DC;">Never paste API keys in chat. Use environment variables. Never commit <code>.env</code>.</td>
+<td><b>🔒 Credential Security</b></td>
+<td>Never paste API keys in chat. Use environment variables. Never commit <code>.env</code>.</td>
 </tr>
 <tr>
-<td style="color: #C5D0DC; padding: 15px; border-bottom: 1px solid #C5D0DC;"><b>💰 Cost Control</b></td>
-<td style="color: #9BA8B7; padding: 15px; border-bottom: 1px solid #C5D0DC;">Explicit approval required before paid generation. Budget caps enforced.</td>
+<td><b>💰 Cost Control</b></td>
+<td>Explicit approval required before paid generation. Budget caps enforced.</td>
 </tr>
 <tr>
-<td style="color: #C5D0DC; padding: 15px; border-bottom: 1px solid #C5D0DC;"><b>📜 Rights Tracking</b></td>
-<td style="color: #9BA8B7; padding: 15px; border-bottom: 1px solid #C5D0DC;">Every asset's license, attribution, consent documented. Fair Use claims flagged for review.</td>
+<td><b>📜 Rights Tracking</b></td>
+<td>Every asset's license, attribution, consent documented. Fair Use claims flagged for review.</td>
 </tr>
 <tr>
-<td style="color: #C5D0DC; padding: 15px; border-bottom: 1px solid #C5D0DC;"><b>🎭 Ethical AI Use</b></td>
-<td style="color: #9BA8B7; padding: 15px; border-bottom: 1px solid #C5D0DC;">AI reconstructions labeled. No fabricated citations. No unauthorized voice cloning.</td>
+<td><b>🎭 Ethical AI Use</b></td>
+<td>AI reconstructions labeled. No fabricated citations. No unauthorized voice cloning.</td>
 </tr>
 <tr>
-<td style="color: #C5D0DC; padding: 15px;"><b>👤 Human Review</b></td>
-<td style="color: #9BA8B7; padding: 15px;">Editorial truth, legal clearance, publishing decisions require human sign-off.</td>
+<td><b>👤 Human Review</b></td>
+<td>Editorial truth, legal clearance, publishing decisions require human sign-off.</td>
 </tr>
 </table>
 
@@ -751,7 +743,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 <div align="center">
 
-<p style="color: #9BA8B7; margin-top: 40px;">
+<p>
 Built for <b>Claude Code</b> and <b>OpenCode</b><br>
 One skill. Complete documentary production.
 </p>

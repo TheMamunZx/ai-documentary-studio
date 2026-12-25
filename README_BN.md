@@ -1,6 +1,6 @@
 # AI Documentary Studio — বাংলা নির্দেশিকা
 
-[![CI](https://img.shields.io/badge/CI-passing-C5D0DC?style=for-the-badge&labelColor=0D1117)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/TheMamunZx/ai-documentary-studio/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0D1117&color=C5D0DC)](https://github.com/TheMamunZx/ai-documentary-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C5D0DC?style=for-the-badge&labelColor=0D1117)](LICENSE)
 
 **একটি Skill নির্বাচন, একটি Prompt, সম্পূর্ণ Documentary Workflow।**
